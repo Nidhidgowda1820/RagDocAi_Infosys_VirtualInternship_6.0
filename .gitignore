@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Environment
+.env
+venv/
+.venv/
+
+# Database / vector store
+chroma_db/
+*.db
+
+# Uploaded / generated docs
+uploaded_files/
+documents/
+
+# Reflex build files
+.web/
+.states
+
+# Local metadata
+.user_id
+assets/external/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log

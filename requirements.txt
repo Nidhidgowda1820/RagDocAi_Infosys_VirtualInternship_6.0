@@ -28,3 +28,7 @@ reflex==0.8.27
 gunicorn
 reportlab
 chromadb
+
+
+uvicorn
+gunicorn

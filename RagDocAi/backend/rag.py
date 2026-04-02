@@ -7,7 +7,7 @@ from langchain_groq import ChatGroq
 from langchain_community.embeddings import FakeEmbeddings
 from dotenv import load_dotenv
 import threading
-from DOCU_AI.db import get_or_create_user_id  # for user_id gen
+from RagDocAi.db import get_or_create_user_id  # for user_id gen
 
 import os
 

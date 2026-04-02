@@ -1,18 +1,18 @@
-# RagDocAI Technical Documentation 📚
+# RagDocAI Technical Documentation
 
-RagDocAI is an enterprise-grade **RAG (Retrieval-Augmented Generation)** chatbot application designed to turn static documents into interactive knowledge bases. It combines a premium React-based frontend with a powerful vector search engine and Cloud-LLM inference.
+RagDocAI is an enterprise-grade **RAG (Retrieval-Augmented Generation)** chatbot application designed to turn static documents into interactive knowledge bases. It combines a Reflex-based frontend UI and Python backend logic with vector search and cloud LLM inference.
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```mermaid
 graph TD
-    User((User)) -->|Uploads PDF/TXT| Frontend[Reflex React Frontend]
+    User((User)) -->|Uploads PDF/TXT/DOC| Frontend[Reflex Frontend UI]
     User -->|Asks Question| Frontend
     
-    subgraph "Backend (Python)"
-        Frontend -->|POST /_upload| API[FastAPI Handler]
+    subgraph "Application"
+        Frontend -->|POST /_upload| API[Reflex HTTP API / Upload Handler]
         API -->|Parse & Chunk| LangChain[LangChain Pipeline]
         LangChain -->|Embeddings| MiniLM[MiniLM-L6-v2]
         MiniLM -->|Store Vectors| ChromaDB[(ChromaDB)]
@@ -23,37 +23,59 @@ graph TD
         Groq -->|Generate Answer| RAG
     end
     
-    subgraph "Infrastructure"
-        Caddy[Caddy Reverse Proxy] -->|Port 7860| Frontend
-        HuggingFace[Hugging Face Space] --> Docker[Docker Container]
+    subgraph "Project Files"
+        app.py[app.py]
+        rxconfig.py[rxconfig.py]
+        RagDocAi[/RagDocAi package]
+        Caddyfile[Caddyfile]
+        Dockerfile[Dockerfile]
     end
 ```
 
 ---
 
-## 🛠️ Technology Stack
+## Project Structure
 
-### 🎨 Frontend
-- **Reflex:** Pure Python React framework for seamless full-stack state management.
-- **Tailwind CSS:** Modern glassmorphism UI design.
+- `app.py` - Reflex entrypoint for backend startup and application runtime.
+- `rxconfig.py` - Reflex configuration file for app settings, CORS origins, and plugins.
+- `RagDocAi/` - Python package containing backend modules, state management, upload handling, and chat logic.
+- `RagDocAi/rxconfig.py` - package-level Reflex configuration used by app components.
+- `Caddyfile` - Reverse proxy configuration for routing `/_event`, `/ping`, `/_upload`, and `/_health` traffic.
+- `Dockerfile` - Container build specification.
+- `requirements.txt` - Python package dependencies.
+- `runtime.txt` - Python runtime version for deployment.
+- `run.sh` - Local startup helper script.
+- `documents/` - Uploaded and parsed source documents.
+- `uploaded_files/` - Temporary storage for uploaded file content.
+- `chroma_db/` - Chroma vector database storage.
+- `assets/` - Static assets, images, and UI resources.
+- `README.md` - Project overview and setup instructions.
 
-### 🧠 AI Backend
-- **LangChain:** Orchestrates document splitting and retrieval logic.
-- **ChromaDB:** In-memory vector search database for document context.
-- **HuggingFace MiniLM:** Local CPU-efficient embedding model.
-- **Groq Llama 3.1:** High-speed cloud LLM for answer synthesis.
+---
 
-### 🚀 Infrastructure
-- **Hugging Face Spaces:** 16GB free-tier hosting for high-performance ML workloads.
-- **Docker:** Containerized for portability.
-- **Caddy:** Reverse proxy for single-port WebSocket routing (7860).
+## Technology Stack
+
+### Frontend
+- **Reflex:** Python-first UI framework for full-stack state management and reactive interfaces.
+- **Tailwind CSS:** Styling for modern glassmorphism and responsive design.
+
+### AI Backend
+- **LangChain:** Orchestrates document loading, splitting, embeddings, and retrieval.
+- **ChromaDB:** Stores document vectors and supports semantic search.
+- **Hugging Face MiniLM:** Generates embeddings for document content.
+- **Groq Cloud LLM:** Produces answer synthesis and final response generation.
+
+### Infrastructure
+- **Caddy:** Reverse proxy for routing WebSocket and HTTP traffic on port `7860`.
+- **Docker:** Containerized application packaging.
+- **Reflex deployment:** Hosted application running on Reflex deployment infrastructure.
 
 ---
 
-## 🔒 Security & Deployment
-- **CORS Restricted:** Backend only accepts traffic from authorized Hugging Face domains.
-- **Environment Driven:** Keys are handled via secure environment secrets.
-- **Rootless Container:** Runs as User 1000 for standard Linux security compliance.
+## Security & Deployment
+- **CORS Settings:** Managed in `rxconfig.py` to allow only authorized domains.
+- **Environment-driven configuration:** Secrets and runtime options are supplied through environment variables.
+- **Local and container deployment:** Supports running locally via `app.py` or in Docker using `Dockerfile`.
 
 ---
-**Live Application:** [RagDocAI on Hugging Face](https://huggingface.co/spaces/Sikee18/DocuAi)
+**Live Application:** https://ragdocai-silver-wood.reflex.run

@@ -66,11 +66,11 @@
 
 import reflex as rx
 
-from DOCU_AI.pages.about import about
-from DOCU_AI.pages.home import home
-from DOCU_AI.pages.upload import upload
-from DOCU_AI.pages.chat import chat
-from DOCU_AI.pages.history import history
+from RagDocAi.pages.about import about
+from RagDocAi.pages.home import home
+from RagDocAi.pages.upload import upload
+from RagDocAi.pages.chat import chat
+from RagDocAi.pages.history import history
 
 app = rx.App(
     theme=rx.theme(

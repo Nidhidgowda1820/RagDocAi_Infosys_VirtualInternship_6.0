@@ -3,8 +3,8 @@ from typing import List
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from reportlab.lib.styles import getSampleStyleSheet
 
-from DOCU_AI.backend.rag import get_answer
-from DOCU_AI.db import get_history, get_or_create_user_id, save_chat, clear_history
+from RagDocAi.backend.rag import get_answer
+from RagDocAi.db import get_history, get_or_create_user_id, save_chat, clear_history
 import uuid
 import os
 

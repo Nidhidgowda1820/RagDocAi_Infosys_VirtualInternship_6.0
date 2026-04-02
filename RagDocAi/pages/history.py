@@ -1,6 +1,6 @@
 import reflex as rx
-from DOCU_AI.components.navbar import navbar
-from DOCU_AI.states.rag_state import ChatState
+from RagDocAi.components.navbar import navbar
+from RagDocAi.states.rag_state import ChatState
 
 def history():
     return rx.vstack(

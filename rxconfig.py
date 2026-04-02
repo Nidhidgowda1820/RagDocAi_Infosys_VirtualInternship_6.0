@@ -1,12 +1,10 @@
 import reflex as rx
 
 config = rx.Config(
-    app_name="DOCU_AI",
-    backend_host="127.0.0.1",
-    api_url="http://127.0.0.1:8000",
+    app_name="RagDocAi",
     cors_allowed_origins=[
-        "http://localhost:3000",
-        "https://sikee18-docuai.hf.space"
+        "https://ragdocai-silver-wood.reflex.run",
+        "https://b036a365-c4a8-49fe-89f4-1dcfc43d89e9.fly.dev",
     ],
     plugins=[
         rx.plugins.SitemapPlugin(),

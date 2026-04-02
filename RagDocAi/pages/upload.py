@@ -1,10 +1,10 @@
 import reflex as rx
 import os
 
-from DOCU_AI.components.navbar import navbar
-from DOCU_AI.components.footer import footer
-from DOCU_AI.backend.rag import build_vectorstore
-from DOCU_AI.db import get_or_create_user_id
+from RagDocAi.components.navbar import navbar
+from RagDocAi.components.footer import footer
+from RagDocAi.backend.rag import build_vectorstore
+from RagDocAi.db import get_or_create_user_id
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT_DIR = os.path.dirname(BASE_DIR)

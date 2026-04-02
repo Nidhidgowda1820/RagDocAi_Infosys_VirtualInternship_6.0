@@ -1,6 +1,6 @@
 import reflex as rx
-from DOCU_AI.components.navbar import navbar
-from DOCU_AI.components.footer import footer
+from RagDocAi.components.navbar import navbar
+from RagDocAi.components.footer import footer
 
 
 def about():
